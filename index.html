@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>แนะนำตัว - นายภูวเดช ภาคดี (ป่าน)</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700;900&display=swap">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <style>
+        * { margin:0; padding:0; box-sizing:border-box; }
+        body {
+            font-family: 'Roboto', sans-serif;
+            background: linear-gradient(to bottom, #f8f9fa, #e2e8f0);
+            color: #2d3748;
+            line-height: 1.7;
+        }
+
+        header {
+            background: linear-gradient(135deg, #c8102e 0%, #8b0000 100%);
+            color: white;
+            text-align: center;
+            padding: 100px 20px 80px;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+        header::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: radial-gradient(circle at 30% 70%, rgba(255,193,7,0.12), transparent 65%);
+            pointer-events: none;
+        }
+        .profile-pic {
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            border: 6px solid rgba(255,255,255,0.9);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+            object-fit: cover;
+            margin-bottom: 25px;
+            transition: transform 0.4s ease;
+        }
+        .profile-pic:hover { transform: scale(1.08); }
+        header h1 {
+            font-size: 3.4rem;
+            font-weight: 900;
+            margin: 0;
+            background: linear-gradient(to right, #ffc107, #ffffff, #ffc107);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 4px 15px rgba(0,0,0,0.3);
+        }
+        header p { 
+            font-size: 1.4rem; 
+            margin: 12px 0; 
+            opacity: 0.95; 
+            max-width: 90%;
+        }
+
+        nav#menu-bar {
+            position: sticky;
+            top: 0;
+            background: #1e3a8a;
+            padding: 1rem 0;
+            z-index: 1000;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+        }
+        nav#menu-bar ul {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            gap: 2.5rem;
+        }
+        nav#menu-bar a {
+            color: white;
+            text-decoration: none;
+            font-size: 1.25rem;
+            font-weight: 500;
+            padding: 10px 24px;
+            border-radius: 50px;
+            transition: all 0.3s ease;
+        }
+        nav#menu-bar a:hover,
+        nav#menu-bar a.active {
+            background: #c8102e;
+            transform: translateY(-2px);
+        }
+
+        section {
+            max-width: 1100px;
+            margin: 60px auto;
+            padding: 40px 30px;
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.08);
+        }
+        h2 {
+            color: #c8102e;
+            text-align: center;
+            font-size: 2.4rem;
+            margin-bottom: 2rem;
+            position: relative;
+        }
+        h2::after {
+            content: '';
+            width: 80px;
+            height: 4px;
+            background: #ffc107;
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            border-radius: 2px;
+        }
+
+        #about p {
+            font-size: 1.15rem;
+            text-align: justify; /* ทำให้ตัวอักษรเรียงเต็มบรรทัดสวยขึ้น */
+            max-width: 800px;
+            margin: 0 auto 1.5rem;
+            hyphens: auto; /* ช่วยตัดคำให้เต็มบรรทัด */
+        }
+
+        /* Skills - บังคับ 4 ช่องในแถวเดียว + สูงเท่ากันเป๊ะ + เรียงสวย */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr); /* บังคับ 4 ช่องต่อแถว (desktop) */
+            gap: 1.8rem;
+        }
+        .skill-card {
+            background: #f8fafc;
+            border-radius: 12px;
+            padding: 2rem 1.5rem;
+            text-align: center;
+            transition: all 0.35s ease;
+            border: 1px solid #e2e8f0;
+            height: 320px; /* ความสูงเท่ากันทุกช่อง */
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between; /* กระจายเนื้อหาให้เต็มและสมดุล */
+            align-items: center;
+        }
+        .skill-card:hover {
+            transform: translateY(-12px);
+            box-shadow: 0 20px 40px rgba(200,16,46,0.12);
+            border-color: #c8102e;
+        }
+        .skill-icon {
+            font-size: 3.2rem;
+            color: #c8102e;
+            margin-bottom: 1rem;
+        }
+        .skill-card h3 { 
+            color: #c8102e; 
+            margin: 0.8rem 0; 
+            font-size: 1.3rem; 
+            min-height: 60px;
+            display: flex;
+            align-items: center;
+        }
+        .skill-card p {
+            font-size: 1rem;
+            margin-top: auto;
+            line-height: 1.5;
+        }
+
+        /* Gallery (เหมือนเดิม แต่ปรับรูป 3 ให้สดใหม่กว่าเดิมเล็กน้อย) */
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 1.8rem;
+        }
+        .gallery-item {
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+            transition: all 0.4s ease;
+        }
+        .gallery-item:hover { transform: scale(1.04); box-shadow: 0 15px 35px rgba(0,0,0,0.15); }
+        .gallery-item img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+        }
+        .gallery-caption {
+            padding: 1.2rem;
+            background: #f8f9fa;
+            text-align: center;
+            font-weight: 500;
+            font-size: 1.05rem;
+        }
+
+        #contact .intro {
+            text-align: center;
+            font-size: 1.15rem;
+            margin-bottom: 2rem;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        #contact ul {
+            list-style: none;
+            text-align: center;
+            margin-top: 1.5rem;
+        }
+        #contact li {
+            margin: 1.2rem 0;
+            font-size: 1.2rem;
+        }
+        #contact a {
+            color: #c8102e;
+            text-decoration: none;
+            font-weight: 600;
+        }
+        #contact a:hover { text-decoration: underline; color: #8b0000; }
+
+        footer {
+            text-align: center;
+            padding: 2.5rem;
+            background: #1e3a8a;
+            color: white;
+            margin-top: 4rem;
+        }
+
+        @media (max-width: 1024px) {
+            .skills-grid {
+                grid-template-columns: repeat(2, 1fr); /* มือถือ/แท็บเล็ต เรียง 2 ช่อง */
+            }
+        }
+        @media (max-width: 768px) {
+            header { padding: 80px 15px 60px; }
+            header h1 { font-size: 2.6rem; }
+            .profile-pic { width: 150px; height: 150px; }
+            nav#menu-bar ul { flex-direction: column; gap: 1rem; }
+            .skills-grid { grid-template-columns: 1fr; } /* มือถือเรียงซ้อน 1 ช่อง */
+            .skill-card { height: 340px; } /* ปรับสูงมือถือให้พอดี */
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <img src="Screenshot 2026-01-20 210932.png" 
+             alt="ภูวเดช ภาคดี" class="profile-pic">
+        <h1>ยินดีต้อนรับครับ!</h1>
+        <p>นายภูวเดช ภาคดี (ป่าน) — นักเรียนสาขาคอมพิวเตอร์ธุรกิจ</p>
+    </header>
+
+    <nav id="menu-bar">
+        <ul>
+            <li><a href="index.html" class="active">หน้าแนะนำตัว</a></li>
+            <li><a href="panDD.html">ผลงานและกิจกรรม</a></li>
+        </ul>
+    </nav>
+
+    <section id="about">
+        <h2>เกี่ยวกับผม</h2>
+        <p>สวัสดีครับ! ผมชื่อ นายภูวเดช ภาคดี อายุ 18 ปี กำลังศึกษาอยู่ที่ <strong>วิทยาลัยเทคนิคบัวใหญ่</strong> สาขา<strong>คอมพิวเตอร์ธุรกิจ</strong> ซึ่งเป็นสาขาที่เน้นทั้งด้านคอมพิวเตอร์และการจัดการธุรกิจเลยครับ</p>
+        <p>ผมสนใจเทคโนโลยี การเขียนโปรแกรม การตัดต่อวิดีโอ และมีประสบการณ์ทำงานที่ Advice ครับ</p>
+        <p>เป้าหมายของผมคือพัฒนาทักษะใหม่ๆอยู่เสมอและอยากช่วยเหลือ/สร้างสรรค์สิ่งดีๆให้คนอื่นผ่านงานด้านไอที</p>
+    </section>
+
+    <section id="skills">
+        <h2>ทักษะของผม</h2>
+        <div class="skills-grid">
+            <div class="skill-card">
+                <i class="fas fa-video skill-icon"></i>
+                <h3>การทำอนิเมชั่นด้วย Alight Motion</h3>
+                <p>ระดับกลาง-ดี (ตัดต่อวิดีโอ แอนิเมชั่นเคลื่อนไหวต่าง ๆ)</p>
+            </div>
+            <div class="skill-card">
+                <i class="fas fa-code skill-icon"></i>
+                <h3>การออกแบบและเขียนเว็บไซต์</h3>
+                <p>ระดับกลาง (HTML, CSS, JavaScript พื้นฐาน)</p>
+            </div>
+            <div class="skill-card">
+                <i class="fas fa-comments skill-icon"></i>
+                <h3>การสื่อสาร</h3>
+                <p>ระดับกลาง (พูดคุย นำเสนอไอเดีย)</p>
+            </div>
+            <div class="skill-card">
+                <i class="fas fa-users skill-icon"></i>
+                <h3>การทำงานเป็นทีม</h3>
+                <p>ระดับดี (เคยร่วมโครงการกลุ่มหลายครั้ง)</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="gallery">
+        <h2>ตัวอย่างผลงาน</h2>
+        <div class="gallery">
+            <div class="gallery-item">
+                <img src="https://themotionalight.com/wp-content/uploads/2025/11/Best-Alight-Motion-Templates.png" alt="Alight Motion">
+                <div class="gallery-caption">ตัวอย่างเทมเพลตและงานแอนิเมชั่นใน Alight Motion</div>
+            </div>
+            <div class="gallery-item">
+                <img src="https://alightmotionapp.net/wp-content/uploads/2023/08/image-1-1024x576.png" alt="Alight Motion Keyframing">
+                <div class="gallery-caption">ตัวอย่างการใช้ Keyframing ในโปรเจกต์</div>
+            </div>
+            <div class="gallery-item">
+                <img src="https://i.ytimg.com/vi/VCPt0cdLnfU/hq720.jpg" alt="Alight Motion Star Burst Animation">
+                <div class="gallery-caption">ตัวอย่างอนิเมชั่นการ์ตูนและเอฟเฟกต์ที่ทำด้วย Alight Motion</div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact">
+        <h2>ติดต่อผมได้เลยครับ</h2>
+        <p class="intro">หากสนใจคุยงาน ร่วมโปรเจกต์ หรือมีคำถามอะไร ยินดีมากครับ!</p>
+        <ul>
+            <li><i class="fab fa-line"></i> LINE: <a href="https://line.me/ti/p/HT1Oh2hwdP" target="_blank">Pan Puwadet</a></li>
+            <li><i class="fab fa-facebook"></i> Facebook: <a href="https://www.facebook.com/share/1BKyJuNA9X/?mibextid=wwXIfr" target="_blank">Pan Puwadet (ป่าน)</a></li>
+            <li><i class="fas fa-phone"></i> เบอร์โทร: 091-017-1771</li>
+        </ul>
+    </section>
